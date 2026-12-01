@@ -1,0 +1,199 @@
+{
+  "name": "human_voice_30s",
+  "subtitle": "real multitrack (36 stems) + real human voice (public-domain LibriVox narration); music matched to a mastered reference",
+  "duration": 30.0,
+  "cuts": [
+    0.0,
+    7.5,
+    15.0,
+    22.5
+  ],
+  "music": {
+    "start_s": 242.0,
+    "stems": [
+      {
+        "file": "dom_10 tamb.wav",
+        "role": "drums"
+      },
+      {
+        "file": "dom_11 clap.wav",
+        "role": "drums"
+      },
+      {
+        "file": "dom_12-ClapSnare.wav",
+        "role": "drums"
+      },
+      {
+        "file": "dom_13 snapclap.wav",
+        "role": "drums"
+      },
+      {
+        "file": "dom_14 Crash.wav",
+        "role": "drums"
+      },
+      {
+        "file": "dom_15 rustle.wav",
+        "role": "drums"
+      },
+      {
+        "file": "dom_17-Grand Piano.wav",
+        "role": "music"
+      },
+      {
+        "file": "dom_18 Pad.wav",
+        "role": "music"
+      },
+      {
+        "file": "dom_19 Keys.wav",
+        "role": "music"
+      },
+      {
+        "file": "dom_20 Arp.wav",
+        "role": "music"
+      },
+      {
+        "file": "dom_21 rolling Bass.wav",
+        "role": "bass"
+      },
+      {
+        "file": "dom_22 organFm.wav",
+        "role": "music"
+      },
+      {
+        "file": "dom_23 wobble teaser.wav",
+        "role": "music"
+      },
+      {
+        "file": "dom_26 Strings low.wav",
+        "role": "music"
+      },
+      {
+        "file": "dom_27 Strings high.wav",
+        "role": "music"
+      },
+      {
+        "file": "dom_28 Riser.wav",
+        "role": "music"
+      },
+      {
+        "file": "dom_29 vox1.wav",
+        "role": "vocal"
+      },
+      {
+        "file": "dom_3 Kick.wav",
+        "role": "drums"
+      },
+      {
+        "file": "dom_30 vox2.wav",
+        "role": "vocal"
+      },
+      {
+        "file": "dom_31 vox3.wav",
+        "role": "vocal"
+      },
+      {
+        "file": "dom_32 vox4.wav",
+        "role": "vocal"
+      },
+      {
+        "file": "dom_33 vox5.wav",
+        "role": "vocal"
+      },
+      {
+        "file": "dom_34 vox6.wav",
+        "role": "vocal"
+      },
+      {
+        "file": "dom_35 vox7.wav",
+        "role": "vocal"
+      },
+      {
+        "file": "dom_36 vox8.wav",
+        "role": "vocal"
+      },
+      {
+        "file": "dom_37 White noise shake.wav",
+        "role": "music"
+      },
+      {
+        "file": "dom_38 Cicada Foley.wav",
+        "role": "music"
+      },
+      {
+        "file": "dom_39 tonal stab.wav",
+        "role": "music"
+      },
+      {
+        "file": "dom_40 bells.wav",
+        "role": "music"
+      },
+      {
+        "file": "dom_41 ArpAtmos.wav",
+        "role": "music"
+      },
+      {
+        "file": "dom_42 brassy.wav",
+        "role": "music"
+      },
+      {
+        "file": "dom_43 brassy return.wav",
+        "role": "music"
+      },
+      {
+        "file": "dom_5 analog bass.wav",
+        "role": "bass"
+      },
+      {
+        "file": "dom_6 sub bass.wav",
+        "role": "bass"
+      },
+      {
+        "file": "dom_8 Shaker L.wav",
+        "role": "drums"
+      },
+      {
+        "file": "dom_9 Shaker R.wav",
+        "role": "drums"
+      }
+    ]
+  },
+  "vo": [
+    {
+      "file": "vo_01.wav",
+      "start": 0.6,
+      "text": "(public-domain narration phrase)"
+    },
+    {
+      "file": "vo_02.wav",
+      "start": 8.0,
+      "text": "(public-domain narration phrase)"
+    },
+    {
+      "file": "vo_03.wav",
+      "start": 15.6,
+      "text": "(public-domain narration phrase)"
+    },
+    {
+      "file": "vo_04.wav",
+      "start": 23.0,
+      "text": "(public-domain narration phrase)"
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh.wav",
+      "cut": 7.5,
+      "align": "peak"
+    },
+    {
+      "file": "impact.wav",
+      "cut": 15.0,
+      "align": "peak"
+    },
+    {
+      "file": "impact.wav",
+      "cut": 22.5,
+      "align": "peak"
+    }
+  ]
+}

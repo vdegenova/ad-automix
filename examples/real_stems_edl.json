@@ -1,0 +1,93 @@
+{
+  "name": "real_stems_30s",
+  "subtitle": "Splice songstarter stems + TTS voiceover; music matched to a melodic-deep reference track",
+  "duration": 30.0,
+  "cuts": [
+    0.0,
+    7.5,
+    15.0,
+    22.5
+  ],
+  "music": {
+    "start_s": 150.0,
+    "stems": [
+      {
+        "file": "001_Drums_128bpm.wav",
+        "role": "drums"
+      },
+      {
+        "file": "002_Bass_128bpm_Cm.wav",
+        "role": "bass"
+      },
+      {
+        "file": "003_Synth_-_Chords_128bpm_Cm.wav",
+        "role": "music"
+      },
+      {
+        "file": "004_Piano_128bpm_Cm.wav",
+        "role": "music"
+      },
+      {
+        "file": "005_Stabs_128bpm_Cm.wav",
+        "role": "music"
+      },
+      {
+        "file": "006_Strings_128bpm_Cm.wav",
+        "role": "music"
+      },
+      {
+        "file": "007_Vox_128bpm_Cm.wav",
+        "role": "vocal"
+      },
+      {
+        "file": "008_FX_128bpm.wav",
+        "role": "music"
+      }
+    ]
+  },
+  "vo": [
+    {
+      "file": "vo_01.wav",
+      "start": 0.7,
+      "text": "Your weekends deserve more than a to-do list."
+    },
+    {
+      "file": "vo_02.wav",
+      "start": 8.0,
+      "text": "Northwind finds the trips, books the tables, and handles the details."
+    },
+    {
+      "file": "vo_03.wav",
+      "start": 15.6,
+      "text": "So you can just show up."
+    },
+    {
+      "file": "vo_04.wav",
+      "start": 23.0,
+      "text": "Northwind. Plans made easy. Download it today."
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh.wav",
+      "cut": 7.5,
+      "align": "peak"
+    },
+    {
+      "file": "riser.wav",
+      "cut": 15.0,
+      "align": "end",
+      "tail_s": 4.0
+    },
+    {
+      "file": "impact.wav",
+      "cut": 15.0,
+      "align": "peak"
+    },
+    {
+      "file": "impact.wav",
+      "cut": 22.5,
+      "align": "peak"
+    }
+  ]
+}

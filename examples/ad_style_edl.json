@@ -1,0 +1,33 @@
+{
+  "name": "ad_style_spot",
+  "subtitle": "royalty-free ad bed (Kevin MacLeod, 'Wallpaper', CC BY) + CC0 commercial voiceover read (Freesound #837664)",
+  "duration": 44.0,
+  "cuts": [
+    0.0,
+    15.0,
+    30.0
+  ],
+  "music": {
+    "file": "music.mp3",
+    "start_s": 0.0
+  },
+  "vo": [
+    {
+      "file": "vo_read.wav",
+      "start": 1.5,
+      "text": "(CC0 commercial read, full take)"
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh.wav",
+      "cut": 15.0,
+      "align": "peak"
+    },
+    {
+      "file": "impact.wav",
+      "cut": 30.0,
+      "align": "peak"
+    }
+  ]
+}

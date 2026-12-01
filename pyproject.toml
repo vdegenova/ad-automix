@@ -1,0 +1,29 @@
+[project]
+name = "ad-automix"
+version = "0.1.0"
+description = "Rules-based automatic audio mixing for short video ads (VO + music + SFX), with objective QC."
+readme = "README.md"
+authors = [
+    { name = "Vinny DeGenova" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.4.6",
+    "pyloudnorm>=0.2.0",
+    "pystoi>=0.4.1",
+    "scipy>=1.17.1",
+    "soundfile>=0.14.0",
+]
+
+[project.scripts]
+ad-automix = "ad_automix.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9.18,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

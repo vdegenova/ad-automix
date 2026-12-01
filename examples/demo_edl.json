@@ -1,0 +1,64 @@
+{
+  "name": "demo_30s_spot",
+  "subtitle": "synthetic stems + stand-in reference",
+  "duration": 30.0,
+  "cuts": [
+    0.0,
+    6.0,
+    12.5,
+    19.5,
+    25.0
+  ],
+  "music": {
+    "file": "music.wav"
+  },
+  "vo": [
+    {
+      "file": "vo_01.wav",
+      "start": 0.8,
+      "text": "Every morning starts with a hundred small decisions."
+    },
+    {
+      "file": "vo_02.wav",
+      "start": 6.4,
+      "text": "Northwind makes the money ones feel easy."
+    },
+    {
+      "file": "vo_03.wav",
+      "start": 13.0,
+      "text": "Track spending, split the bill, and see what's coming next, all in one place."
+    },
+    {
+      "file": "vo_04.wav",
+      "start": 20.0,
+      "text": "No hidden fees. No surprises."
+    },
+    {
+      "file": "vo_05.wav",
+      "start": 25.6,
+      "text": "Northwind. Money, made simple."
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh.wav",
+      "cut": 6.0,
+      "align": "peak"
+    },
+    {
+      "file": "impact.wav",
+      "cut": 12.5,
+      "align": "peak"
+    },
+    {
+      "file": "riser.wav",
+      "cut": 19.5,
+      "align": "end"
+    },
+    {
+      "file": "impact.wav",
+      "cut": 25.0,
+      "align": "peak"
+    }
+  ]
+}
