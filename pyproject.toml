@@ -3,6 +3,8 @@ name = "ad-automix"
 version = "0.1.0"
 description = "Rules-based automatic audio mixing for short video ads (VO + music + SFX), with objective QC."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Vinny DeGenova" }
 ]

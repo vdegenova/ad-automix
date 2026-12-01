@@ -168,4 +168,4 @@ The DSP is written in numpy/scipy, with no GPL libraries:
 - soundfile (BSD-3);
 - pyloudnorm and pystoi (MIT).
 
-No licence file has been chosen for this repo yet.
+The code is released under the [MIT licence](LICENSE). Third-party audio used in local tests is not part of the repo and keeps its own licence.
