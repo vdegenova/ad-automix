@@ -38,7 +38,7 @@ def _panel(ax, buses, title, cuts, vo_starts):
 
 def comparison_figure(inputs: dict, report: dict, target: str, reference, edl, out: Path) -> None:
     """inputs: {"baseline": (mix, buses), "duck_only": ..., "duck_match": ...}."""
-    cuts = edl["cuts"]
+    cuts = edl.get("cuts", [0.0])
     final = "duck_match" if "duck_match" in inputs else "duck_only"
     fig = plt.figure(figsize=(12, 12.5))
     gs = fig.add_gridspec(4, 1, height_ratios=[1, 1, 1, 0.9], hspace=0.5)
@@ -151,8 +151,8 @@ def showcase_figure(inputs: dict, report: dict, target: str, edl: dict, out: Pat
     gs = fig.add_gridspec(6, 1, height_ratios=[1, 1, 1.15, 0.9, 1.1, 0.9], hspace=0.55, top=0.925, bottom=0.03)
     ax1 = fig.add_subplot(gs[0])
     ax2 = fig.add_subplot(gs[1], sharex=ax1)
-    _panel(ax1, base_b, "1 · Before: stems summed at native level, peak-normalised (status quo)", edl["cuts"], None)
-    _panel(ax2, mb_b, "2 · After: multiband sidechain duck under VO → loudness / true-peak master", edl["cuts"], None)
+    _panel(ax1, base_b, "1 · Before: stems summed at native level, peak-normalised (status quo)", edl.get("cuts", [0.0]), None)
+    _panel(ax2, mb_b, "2 · After: multiband sidechain duck under VO → loudness / true-peak master", edl.get("cuts", [0.0]), None)
 
     # 3 · per-band bed level, before vs after the duck (same mix, same gain)
     ax3 = fig.add_subplot(gs[2], sharex=ax1)

@@ -1,8 +1,56 @@
 # ad-automix
 
-Rules-based automatic audio mixing for short video ads: voiceover (VO) + music + SFX/foley in, one finished mix per delivery target out. It comes with objective QC checks and an auditable record of every gain and EQ decision.
+Automatic audio mixing for short video ads. A voiceover (VO), music and sound effects go in; one finished mix per delivery platform comes out, along with objective QC checks and a record of every decision.
 
 **Status: v0.5 prototype.** It has been tested on four examples, including a royalty-free ad bed with a real commercial voiceover read. It has **not** been validated by blind listening tests or on a production ad pipeline.
+
+## How it works, in three slides
+
+![Voice and music fight over the same frequencies](docs/slides/slide_1_problem.png)
+
+![Turn down only the clashing part, only while someone talks](docs/slides/slide_2_fix.png)
+
+![Real song, real voice: what changed](docs/slides/slide_3_results.png)
+
+## Get started: paste this into your agent
+
+Copy this line into Claude Code, Codex, Cursor or any coding agent:
+
+```text
+Clone https://github.com/vdegenova/ad-automix, follow its AGENTS.md to set it up and run the demo, then ask me for my voiceover and music files and mix them into a 30-second social ad.
+```
+
+That's all. The agent installs everything, checks that it works, asks for your audio, renders the mix and tells you how it scored. [AGENTS.md](AGENTS.md) tells the agent the rest.
+
+Follow-ups you can paste afterwards:
+
+```text
+The voice is still hard to hear on line 2. Tune it and re-render.
+```
+
+```text
+Also make a TV (CTV) version, and use ref.wav as the tone reference for the music.
+```
+
+Your audio stays in the git-ignored `out/` folder and is never committed.
+
+**Or run it yourself in one line** (needs [uv](https://docs.astral.sh/uv/)):
+
+```bash
+git clone https://github.com/vdegenova/ad-automix && cd ad-automix && uv sync && uv run ad-automix demo
+```
+
+## Quick start (by hand)
+
+```bash
+uv sync
+uv run pytest -q
+uv run ad-automix demo                       # synthetic end-to-end run -> out/demo/
+uv run ad-automix params                     # list every tunable setting
+uv run ad-automix mix EDL.json ASSETS_DIR --targets social ctv [--reference REF --match-mode music] [--param KEY=VALUE ...]
+```
+
+The recommended output is `automix_duck_only_<target>.wav`. See [AGENTS.md](AGENTS.md#edl-schema) for the EDL format.
 
 ![pipeline](docs/pipeline.png)
 
@@ -38,14 +86,7 @@ Check both against each platform's current spec. All settings are in `MixParams`
 
 **Thresholds are provisional and uncalibrated.** They should be fitted to blind human "ship as-is / needs a fix" ratings.
 
-## Quick start
-
-```bash
-uv sync
-uv run ad-automix demo     # synthetic stems + stand-in reference -> out/demo/
-uv run pytest -q
-uv run ad-automix mix EDL.json STEMS_DIR [--reference REF] [--match-mode mix|music] [--targets social ctv]
-```
+## Outputs
 
 Each run writes:
 

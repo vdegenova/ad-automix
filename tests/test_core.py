@@ -71,3 +71,13 @@ def test_trim_vo_removes_leading_thump_and_trailing_silence():
     y, head, tail = dsp.trim_vo(clip, SR)
     assert 1.45 < head < 1.65          # thump and leading silence gone, ~80 ms pre-roll kept
     assert 0.7 < tail < 0.95           # trailing silence trimmed, ~150 ms tail kept
+
+
+def test_param_overrides_are_typed_and_validated():
+    import pytest
+    from ad_automix.cli import parse_params
+    assert parse_params(["vo_margin_lu=12", "low_duck_db=-3"]) == {"vo_margin_lu": 12.0, "low_duck_db": -3.0}
+    with pytest.raises(SystemExit):
+        parse_params(["not_a_param=1"])
+    with pytest.raises(SystemExit):
+        parse_params(["duck_mode=broadband"])

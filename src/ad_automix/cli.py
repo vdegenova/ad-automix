@@ -22,8 +22,27 @@ def _load_reference(path: Path | None):
     return M._load(Path(path))
 
 
+def parse_params(pairs: list[str] | None) -> dict:
+    """Turn ["vo_margin_lu=15", "low_duck_db=-4"] into typed MixParams overrides."""
+    from dataclasses import fields
+    types = {f.name: f.type for f in fields(M.MixParams)}
+    out = {}
+    for pair in pairs or []:
+        if "=" not in pair:
+            raise SystemExit(f"--param expects KEY=VALUE, got {pair!r}")
+        k, v = pair.split("=", 1)
+        k = k.strip()
+        if k not in types:
+            raise SystemExit(f"unknown parameter {k!r}; run `ad-automix params` to list them")
+        if k in ("duck_mode", "match_mode"):
+            raise SystemExit(f"{k} is set by the CLI (variants / --match-mode), not --param")
+        t = types[k] if isinstance(types[k], str) else types[k].__name__
+        out[k] = float(v) if t == "float" else v
+    return out
+
+
 def run(edl_path: Path, asset_dir: Path, out_dir: Path, targets: list[str],
-        reference_path: Path | None = None, match_mode: str = "mix") -> dict:
+        reference_path: Path | None = None, match_mode: str = "mix", overrides: dict | None = None) -> dict:
     edl = json.loads(edl_path.read_text())
     out_dir.mkdir(parents=True, exist_ok=True)
     stems = M.load_stems(edl, asset_dir)
@@ -48,7 +67,8 @@ def run(edl_path: Path, asset_dir: Path, out_dir: Path, targets: list[str],
     figure_inputs = {"baseline": (naive, naive_buses)}
     for t in targets:
         for name, r, mode in variants:
-            out, buses, applied = M.automix(stems, t, M.MixParams(match_mode=match_mode, duck_mode=mode), reference=r)
+            params = M.MixParams(**{**(overrides or {}), "match_mode": match_mode, "duck_mode": mode})
+            out, buses, applied = M.automix(stems, t, params, reference=r)
             tag = f"automix_{name}_{t}"
             sf.write(out_dir / f"{tag}.wav", out, M.SR, subtype="PCM_24")
             M.save_json(applied, out_dir / f"{tag}_params.json")
@@ -90,7 +110,16 @@ def main() -> None:
         p.add_argument("--reference", type=Path, default=None,
                        help="reference audio (any rate): a finished ad (--match-mode mix) or a music track (--match-mode music)")
         p.add_argument("--match-mode", choices=["mix", "music"], default="mix")
+        p.add_argument("--param", action="append", metavar="KEY=VALUE",
+                       help="override a MixParams default, e.g. --param vo_margin_lu=15 (repeatable)")
+    sub.add_parser("params", help="print every tunable MixParams default as JSON")
     args = ap.parse_args()
+
+    if args.cmd == "params":
+        from dataclasses import asdict
+        print(json.dumps(asdict(M.MixParams()), indent=2))
+        return
+    overrides = parse_params(args.param)
 
     if args.cmd == "demo":
         from .synth import write_demo_assets
@@ -98,10 +127,12 @@ def main() -> None:
         assets = args.out / "assets"
         if not (assets / "reference_ad.wav").exists():
             write_demo_assets(assets, json.loads(edl_path.read_text()))
-        report = run(edl_path, assets, args.out, args.targets, args.reference or assets / "reference_ad.wav")
+        report = run(edl_path, assets, args.out, args.targets, args.reference or assets / "reference_ad.wav",
+                     args.match_mode, overrides)
     else:
         name = json.loads(args.edl.read_text())["name"]
-        report = run(args.edl, args.assets, args.out or Path("out") / name, args.targets, args.reference, args.match_mode)
+        report = run(args.edl, args.assets, args.out or Path("out") / name, args.targets, args.reference,
+                     args.match_mode, overrides)
     print(_summary(report))
 
 

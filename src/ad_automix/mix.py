@@ -1,10 +1,11 @@
-"""Simplified ad mix (v0.2): three steps, plus a naive "drop the track in" baseline.
+"""The ad mix engine: three steps, plus a naive "drop the track in" baseline.
 
-  1. Balance + duck: VO to an anchor level, music bed a fixed offset below it,
-     music (and SFX, lightly) ducked while the VO speaks.
-  2. Reference match: match-EQ the summed mix toward a reference ad's average
-     tonal balance (fixes thin/"tinny" or harsh beds without hand-tuned EQ).
-  3. Master: loudness-normalise to the delivery target, true-peak limit.
+  1. Balance + duck: trim each VO clip's head/tail, set VO to an anchor level and the music bed
+     a fixed offset below it, then duck the bed (music + SFX) while the VO speaks. Default is a
+     sidechained 3-band duck: the speech band ducks adaptively per VO line, lows/highs dip
+     slightly. duck_mode="broadband" ducks the whole bed instead.
+  2. Reference match (optional): match-EQ the mix (or the music) toward a reference's tone.
+  3. Master: loudness-normalise to the delivery target, true-peak limit, re-check.
 
 Every decision is recorded in a params dict so a run is auditable and reproducible.
 """
@@ -119,7 +120,7 @@ def load_stems(edl: dict, asset_dir: Path) -> Stems:
         music = dsp.fit_length(_load(asset_dir / mspec["file"], m_start, None), n)
     sfx = np.zeros((n, 2))
     onsets = []
-    for item in edl["sfx"]:
+    for item in edl.get("sfx", []):
         clip = _load(asset_dir / item["file"])
         if item.get("tail_s"):  # long risers: keep only the build-up's last N seconds
             clip = dsp.fade(clip[-int(item["tail_s"] * SR):], SR, fade_in_s=min(1.0, item["tail_s"] / 3))
