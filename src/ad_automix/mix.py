@@ -218,12 +218,14 @@ def automix(stems: Stems, target: str = "social", p: MixParams | None = None,
         music += x * (vocal_extra[:, None] if role == "vocal" else 1.0)
     applied["stem_roles"] = sorted(set(r for _, r in parts))
     bed = music + sfx
+    bed_pre = bed.copy()   # kept for plots/QC: the bed before any ducking
     if p.duck_mode == "broadband":
         # one adaptive depth per VO line, applied to the whole bed
         depth = _adaptive_depth(vo, bed, duck_amt, p)
         bed = bed * dsp.db_to_lin(depth["curve"] * duck_amt)[:, None]
+        band_gains = {"all": depth["curve"] * duck_amt}
     else:
-        # sidechain multiband: speech band (250 Hz-5 kHz) ducks adaptively per line,
+        # sidechain multiband: speech band (xover_lo-xover_hi) ducks adaptively per line,
         # lows and highs only dip slightly, so the bed keeps its weight and air
         low, mid, high = dsp.split_3band(bed, SR, p.xover_lo_hz, p.xover_hi_hz)
         _, vo_mid, _ = dsp.split_3band(vo, SR, p.xover_lo_hz, p.xover_hi_hz)
@@ -231,6 +233,8 @@ def automix(stems: Stems, target: str = "social", p: MixParams | None = None,
         bed = (low * dsp.db_to_lin(p.low_duck_db * duck_amt)[:, None]
                + mid * dsp.db_to_lin(depth["curve"] * duck_amt)[:, None]
                + high * dsp.db_to_lin(p.high_duck_db * duck_amt)[:, None])
+        band_gains = {"low": p.low_duck_db * duck_amt, "mid": depth["curve"] * duck_amt,
+                      "high": p.high_duck_db * duck_amt}
     applied["duck_mode"] = p.duck_mode
     applied["duck_depth_per_line_db"] = depth["per_line"]
     music, sfx = bed, np.zeros_like(bed)   # music + SFX travel together from here
@@ -247,7 +251,8 @@ def automix(stems: Stems, target: str = "social", p: MixParams | None = None,
     # 3. master
     out, applied["master"] = master(mix, target)
     total_gain = dsp.db_to_lin(sum(s["gain_db"] for s in applied["master"]["passes"]))
-    buses = {"vo": vo * total_gain, "bed": (music + sfx) * total_gain, "duck": duck_amt}
+    buses = {"vo": vo * total_gain, "bed": (music + sfx) * total_gain, "duck": duck_amt,
+             "bed_pre": bed_pre * total_gain, "band_gains_db": band_gains, "params": p}
     applied["duck_active_fraction"] = round(float((duck_amt > 0.5).mean()), 3)
     return out, buses, applied
 

@@ -13,7 +13,7 @@ import soundfile as sf
 
 from . import mix as M
 from . import qc as Q
-from .plot import comparison_figure
+from .plot import comparison_figure, showcase_figure
 
 
 def _load_reference(path: Path | None):
@@ -57,6 +57,9 @@ def run(edl_path: Path, asset_dir: Path, out_dir: Path, targets: list[str],
                 figure_inputs[name] = (out, buses)
 
     comparison_figure(figure_inputs, report, targets[0], ref, edl, out_dir / "comparison.png")
+    if "broadband" in figure_inputs and "duck_only" in figure_inputs:
+        lines = json.loads((out_dir / f"automix_duck_only_{targets[0]}_params.json").read_text())["duck_depth_per_line_db"]
+        showcase_figure(figure_inputs, {**report, "_mb_lines": lines}, targets[0], edl, out_dir / "multiband_showcase.png")
     M.save_json(report, out_dir / "qc_report.json")
     return report
 

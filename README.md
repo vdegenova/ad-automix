@@ -52,9 +52,28 @@ Each run writes:
 - `baseline_naive.wav`;
 - `automix_broadband_*.wav`, `automix_duck_only_*.wav` (multiband) and, with a reference, `automix_duck_match_*.wav`;
 - a `*_params.json` per mix, with every gain, per-line duck depth and EQ curve;
-- `qc_report.json` and `comparison.png`.
+- `qc_report.json`, `comparison.png` and `multiband_showcase.png`.
 
 Audio of any common format or sample rate is resampled to 48 kHz. Music can be one file or a list of role-tagged stems. See `examples/`.
+
+## How the multiband duck works
+
+Every run with both duck modes also writes `multiband_showcase.png`, which walks through the algorithm on that spot:
+
+1. **Before:** voice and bed loudness with stems summed at native level.
+2. **After:** the same, after the full pipeline.
+3. **Inside the duck:** each band of the bed (lows, speech band, highs) before the duck (dotted) and after (solid), with the VO-speaking regions shaded.
+4. **Gain reduction per band:** the adaptive speech-band duck for each VO line, the fixed low/high dip, and the broadband duck for comparison.
+5. **Spectrum while the VO speaks:** the bed with no duck, the broadband duck and the multiband duck, against the voice. It shows how much low end multiband keeps.
+6. **QC:** baseline vs broadband vs multiband.
+
+A header box lists the defaults in use and the speech-band depth chosen for each line.
+
+![multiband showcase, real multitrack](docs/multiband_showcase_multitrack.png)
+
+On the dense 36-stem multitrack, the speech band ducks −9, −13, −20 and −18 dB on the four VO lines, while the lows dip only 6 dB. While the VO speaks, the bed keeps **+5.8 dB more low end and high end than the broadband duck**, at equal intelligibility (STOI 0.88 vs 0.89).
+
+On the ad spot (`docs/multiband_showcase_ad_spot.png`), the bed was already 12 LU below the voice. The speech band needed only the minimum −9 dB, so multiband and broadband differ by just 3 dB in the lows. Multiband's advantage grows with how dense the music is.
 
 ## Results
 
